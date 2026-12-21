@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "industrialgrid:block/industrial_heat_sink"
+    }
+  }
+}

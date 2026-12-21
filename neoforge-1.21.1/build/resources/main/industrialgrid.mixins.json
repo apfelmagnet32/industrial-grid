@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.industrialgrid.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "refmap": "industrialgrid.refmap.json",
+  "mixins": [
+    "ThermalBehaviourMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -15,6 +15,9 @@ import net.industrialgrid.transformer.IndustrialTransformerBlockEntity;
 import net.industrialgrid.transformer.IndustrialTransformerCoreBlock;
 import net.industrialgrid.transformer.IndustrialTransformerLargeBlock;
 import net.industrialgrid.transformer.IndustrialTransformerLargeBlockEntity;
+import net.industrialgrid.compat.cc.CCBridge;
+import net.industrialgrid.heatsink.IndustrialHeatSinkBlock;
+import net.industrialgrid.heatsink.IndustrialHeatSinkBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -25,7 +28,9 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -67,6 +72,8 @@ public class IndustrialGrid {
             BLOCKS.register("industrial_transformer_core", () -> new IndustrialTransformerCoreBlock(gaugeProperties()));
     public static final DeferredHolder<Block, IndustrialTransformerLargeBlock> INDUSTRIAL_TRANSFORMER_LARGE =
             BLOCKS.register("industrial_transformer_large", () -> new IndustrialTransformerLargeBlock(gaugeProperties()));
+    public static final DeferredHolder<Block, IndustrialHeatSinkBlock> INDUSTRIAL_HEAT_SINK =
+            BLOCKS.register("industrial_heat_sink", () -> new IndustrialHeatSinkBlock(gaugeProperties()));
 
     public static final DeferredHolder<Item, BlockItem> HIGH_VOLTAGE_GAUGE_ITEM = ITEMS.register(
             "high_voltage_gauge", () -> new BlockItem(HIGH_VOLTAGE_GAUGE.get(), new Item.Properties()));
@@ -80,6 +87,8 @@ public class IndustrialGrid {
             "industrial_hv_switch", () -> new BlockItem(INDUSTRIAL_HV_SWITCH.get(), new Item.Properties()));
     public static final DeferredHolder<Item, BlockItem> INDUSTRIAL_TRANSFORMER_CORE_ITEM = ITEMS.register(
             "industrial_transformer_core", () -> new BlockItem(INDUSTRIAL_TRANSFORMER_CORE.get(), new Item.Properties()));
+    public static final DeferredHolder<Item, BlockItem> INDUSTRIAL_HEAT_SINK_ITEM = ITEMS.register(
+            "industrial_heat_sink", () -> new BlockItem(INDUSTRIAL_HEAT_SINK.get(), new Item.Properties()));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HighVoltageGaugeBlockEntity>> HIGH_VOLTAGE_GAUGE_BE =
             BLOCK_ENTITIES.register("high_voltage_gauge", () -> BlockEntityType.Builder.of(
@@ -102,6 +111,9 @@ public class IndustrialGrid {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<IndustrialTransformerLargeBlockEntity>> INDUSTRIAL_TRANSFORMER_LARGE_BE =
             BLOCK_ENTITIES.register("industrial_transformer_large", () -> BlockEntityType.Builder.of(
                     IndustrialGrid::createIndustrialTransformerLarge, INDUSTRIAL_TRANSFORMER_LARGE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<IndustrialHeatSinkBlockEntity>> INDUSTRIAL_HEAT_SINK_BE =
+            BLOCK_ENTITIES.register("industrial_heat_sink", () -> BlockEntityType.Builder.of(
+                    IndustrialGrid::createIndustrialHeatSink, INDUSTRIAL_HEAT_SINK.get()).build(null));
 
     private static HighVoltageGaugeBlockEntity createHighVoltageGauge(net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState state) {
         return new HighVoltageGaugeBlockEntity(HIGH_VOLTAGE_GAUGE_BE.get(), pos, state);
@@ -131,12 +143,23 @@ public class IndustrialGrid {
         return new IndustrialTransformerLargeBlockEntity(INDUSTRIAL_TRANSFORMER_LARGE_BE.get(), pos, state);
     }
 
+    private static IndustrialHeatSinkBlockEntity createIndustrialHeatSink(net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState state) {
+        return new IndustrialHeatSinkBlockEntity(INDUSTRIAL_HEAT_SINK_BE.get(), pos, state);
+    }
+
     public IndustrialGrid(IEventBus modEventBus) {
         ITEMS.register(modEventBus);
         BLOCKS.register(modEventBus);
         BLOCK_ENTITIES.register(modEventBus);
         modEventBus.addListener(this::addCreative);
+        modEventBus.addListener(this::registerCapabilities);
         registerElectricalValues();
+    }
+
+    private void registerCapabilities(RegisterCapabilitiesEvent event) {
+        if (ModList.get().isLoaded("computercraft")) {
+            CCBridge.registerCapabilities(event);
+        }
     }
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
@@ -148,6 +171,7 @@ public class IndustrialGrid {
             event.accept(INDUSTRIAL_BREAKER_ITEM.get());
             event.accept(INDUSTRIAL_HV_SWITCH_ITEM.get());
             event.accept(INDUSTRIAL_TRANSFORMER_CORE_ITEM.get());
+            event.accept(INDUSTRIAL_HEAT_SINK_ITEM.get());
         }
     }
 

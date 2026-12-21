@@ -3,6 +3,9 @@ loaderVersion = "[1,)"
 license = "Use-Restriction-License (URL)"
 issueTrackerURL = "https://github.com/apfelmagnet32/invincible-cable/issues"
 
+[[mixins]]
+config = "industrialgrid.mixins.json"
+
 [[mods]]
 modId = "${mod_id}"
 version = "${mod_version}"

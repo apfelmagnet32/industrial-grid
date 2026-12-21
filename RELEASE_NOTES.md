@@ -2,6 +2,23 @@
 
 ## Added
 
+- **Industrial Heat Sink** — a new block that makes every PowerGrid device
+  with a temperature (ours and Power Grid's own: resistors, generators,
+  batteries, wires, transformers, etc.) immune to overheating and
+  exploding within a 3-block radius. Implemented with a small Mixin into
+  Power Grid's own `ThermalBehaviour` class, since this needed to affect
+  devices this mod doesn't own, not just our own siblings. Crafted from
+  5x Netherite Scrap and 4x Weathered Copper Block in a 3x3 pattern
+  (scrap in the corners/center, copper on the edges).
+
+- **CC: Tweaked peripheral support for the gauges**: the High-Voltage,
+  High-Current and High-Power Gauges can now be used as CC: Tweaked
+  peripherals (`industrialgrid_voltage_gauge`, `industrialgrid_current_gauge`,
+  `industrialgrid_power_gauge`), exactly like Power Grid's own gauges.
+  Exposes `getValue()`, `maxRange()`, `rangePercentage()` plus a
+  type-specific `voltage()`/`current()`/`power()` function. Only active
+  when CC: Tweaked is installed; no hard dependency.
+
 - **Industrial Transformer** — a sibling of Power Grid's own Transformer
   block, built for players pushing extreme voltages. Power Grid's stock
   transformer is capped at 60 turns per coil and only 1,000 W / 4.0 kg of

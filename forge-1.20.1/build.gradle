@@ -44,6 +44,12 @@ minecraft {
 repositories {
     mavenCentral()
     flatDir { dirs 'libs' }
+    maven {
+        url "https://maven.squiddev.cc"
+        content {
+            includeGroup("cc.tweaked")
+        }
+    }
 }
 
 dependencies {
@@ -61,6 +67,17 @@ dependencies {
     compileOnly fg.deobf('blank:create-1.20.1:6.0.8')
     compileOnly fg.deobf('blank:flywheel-forge-1.20.1:1.0.5')
     compileOnly fg.deobf('blank:Ponder-Forge-1.20.1:1.0.91')
+
+    // CC: Tweaked - only needed to compile against its peripheral API. Not
+    // bundled - the player must have CC: Tweaked installed themselves to
+    // get the peripheral functionality (checked at runtime).
+    compileOnly "cc.tweaked:cc-tweaked-1.20.1-core-api:1.122.0"
+    compileOnly fg.deobf("cc.tweaked:cc-tweaked-1.20.1-forge-api:1.122.0")
+
+    // SpongePowered Mixin annotations - the library itself is already bundled with
+    // Forge/ModLauncher at runtime (modlauncher loads it as a core service), this is just to
+    // compile against the @Mixin/@Shadow/@Inject annotations.
+    compileOnly "org.spongepowered:mixin:0.8.5"
 }
 
 tasks.withType(ProcessResources).configureEach {

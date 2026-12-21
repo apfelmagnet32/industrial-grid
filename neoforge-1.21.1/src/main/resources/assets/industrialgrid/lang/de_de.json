@@ -10,6 +10,7 @@
   "block.industrialgrid.industrial_transformer": "Industrial Transformer",
   "block.industrialgrid.industrial_transformer_core": "Industrial Transformer Core",
   "block.industrialgrid.industrial_transformer_large": "Industrial Transformer (Large)",
+  "block.industrialgrid.industrial_heat_sink": "Industrial Heat Sink",
 
   "industrialgrid.devices.gauge.high_voltage": "Bereich",
   "industrialgrid.devices.gauge.high_current": "Bereich",

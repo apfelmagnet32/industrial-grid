@@ -15,6 +15,12 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 repositories {
     mavenCentral()
     flatDir { dirs 'libs' }
+    maven {
+        url "https://maven.squiddev.cc"
+        content {
+            includeGroup("cc.tweaked")
+        }
+    }
 }
 
 neoForge {
@@ -46,6 +52,17 @@ dependencies {
         'libs/flywheel-neoforge-1.21.1-1.0.6.jar',
         'libs/ponder-neoforge-1.0.82+mc1.21.1.jar'
     )
+
+    // CC: Tweaked - only needed to compile against its peripheral API. Not
+    // bundled - the player must have CC: Tweaked installed themselves to
+    // get the peripheral functionality (checked at runtime).
+    compileOnly "cc.tweaked:cc-tweaked-1.21.1-core-api:1.122.0"
+    compileOnly "cc.tweaked:cc-tweaked-1.21.1-forge-api:1.122.0"
+
+    // SpongePowered Mixin annotations - the library itself is already bundled with
+    // NeoForge/ModLauncher at runtime (modlauncher loads it as a core service), this is just to
+    // compile against the @Mixin/@Shadow/@Inject annotations.
+    compileOnly "org.spongepowered:mixin:0.8.5"
 }
 
 tasks.withType(ProcessResources).configureEach {

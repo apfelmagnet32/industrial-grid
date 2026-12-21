@@ -15,6 +15,9 @@ import net.industrialgrid.transformer.IndustrialTransformerBlockEntity;
 import net.industrialgrid.transformer.IndustrialTransformerCoreBlock;
 import net.industrialgrid.transformer.IndustrialTransformerLargeBlock;
 import net.industrialgrid.transformer.IndustrialTransformerLargeBlockEntity;
+import net.industrialgrid.compat.cc.CCBridge;
+import net.industrialgrid.heatsink.IndustrialHeatSinkBlock;
+import net.industrialgrid.heatsink.IndustrialHeatSinkBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -27,6 +30,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
@@ -70,6 +74,8 @@ public class IndustrialGrid {
             BLOCKS.register("industrial_transformer_core", () -> new IndustrialTransformerCoreBlock(gaugeProperties()));
     public static final RegistryObject<IndustrialTransformerLargeBlock> INDUSTRIAL_TRANSFORMER_LARGE =
             BLOCKS.register("industrial_transformer_large", () -> new IndustrialTransformerLargeBlock(gaugeProperties()));
+    public static final RegistryObject<IndustrialHeatSinkBlock> INDUSTRIAL_HEAT_SINK =
+            BLOCKS.register("industrial_heat_sink", () -> new IndustrialHeatSinkBlock(gaugeProperties()));
 
     public static final RegistryObject<BlockItem> HIGH_VOLTAGE_GAUGE_ITEM = ITEMS.register(
             "high_voltage_gauge", () -> new BlockItem(HIGH_VOLTAGE_GAUGE.get(), new Item.Properties()));
@@ -83,6 +89,8 @@ public class IndustrialGrid {
             "industrial_hv_switch", () -> new BlockItem(INDUSTRIAL_HV_SWITCH.get(), new Item.Properties()));
     public static final RegistryObject<BlockItem> INDUSTRIAL_TRANSFORMER_CORE_ITEM = ITEMS.register(
             "industrial_transformer_core", () -> new BlockItem(INDUSTRIAL_TRANSFORMER_CORE.get(), new Item.Properties()));
+    public static final RegistryObject<BlockItem> INDUSTRIAL_HEAT_SINK_ITEM = ITEMS.register(
+            "industrial_heat_sink", () -> new BlockItem(INDUSTRIAL_HEAT_SINK.get(), new Item.Properties()));
 
     public static final RegistryObject<BlockEntityType<HighVoltageGaugeBlockEntity>> HIGH_VOLTAGE_GAUGE_BE =
             BLOCK_ENTITIES.register("high_voltage_gauge", () -> BlockEntityType.Builder.of(
@@ -105,6 +113,9 @@ public class IndustrialGrid {
     public static final RegistryObject<BlockEntityType<IndustrialTransformerLargeBlockEntity>> INDUSTRIAL_TRANSFORMER_LARGE_BE =
             BLOCK_ENTITIES.register("industrial_transformer_large", () -> BlockEntityType.Builder.of(
                     IndustrialGrid::createIndustrialTransformerLarge, INDUSTRIAL_TRANSFORMER_LARGE.get()).build(null));
+    public static final RegistryObject<BlockEntityType<IndustrialHeatSinkBlockEntity>> INDUSTRIAL_HEAT_SINK_BE =
+            BLOCK_ENTITIES.register("industrial_heat_sink", () -> BlockEntityType.Builder.of(
+                    IndustrialGrid::createIndustrialHeatSink, INDUSTRIAL_HEAT_SINK.get()).build(null));
 
     private static HighVoltageGaugeBlockEntity createHighVoltageGauge(BlockPos pos, BlockState state) {
         return new HighVoltageGaugeBlockEntity(HIGH_VOLTAGE_GAUGE_BE.get(), pos, state);
@@ -134,6 +145,10 @@ public class IndustrialGrid {
         return new IndustrialTransformerLargeBlockEntity(INDUSTRIAL_TRANSFORMER_LARGE_BE.get(), pos, state);
     }
 
+    private static IndustrialHeatSinkBlockEntity createIndustrialHeatSink(BlockPos pos, BlockState state) {
+        return new IndustrialHeatSinkBlockEntity(INDUSTRIAL_HEAT_SINK_BE.get(), pos, state);
+    }
+
     public IndustrialGrid() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         ITEMS.register(modEventBus);
@@ -141,6 +156,10 @@ public class IndustrialGrid {
         BLOCK_ENTITIES.register(modEventBus);
         modEventBus.addListener(this::addCreative);
         registerElectricalValues();
+
+        if (ModList.get().isLoaded("computercraft")) {
+            CCBridge.register();
+        }
     }
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
@@ -152,6 +171,7 @@ public class IndustrialGrid {
             event.accept(INDUSTRIAL_BREAKER_ITEM.get());
             event.accept(INDUSTRIAL_HV_SWITCH_ITEM.get());
             event.accept(INDUSTRIAL_TRANSFORMER_CORE_ITEM.get());
+            event.accept(INDUSTRIAL_HEAT_SINK_ITEM.get());
         }
     }
 
